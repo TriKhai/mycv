@@ -8,8 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "predeploy": "npm run pdf",
+    "deploy": "gh-pages -d dist",
+    "pdf": "node scripts/export-pdf.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.3",
