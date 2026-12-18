@@ -107,7 +107,7 @@ export function DownloadCv({ className, children }: { className?: string; childr
   const { isDefault } = usePrintSelection();
   const fileName = pdfFileNames[lang];
 
-  if (isDefault) {
+  if (isDefault && import.meta.env.MODE !== "cv-draft") {
     return (
       <a className={className} href={`${import.meta.env.BASE_URL}${fileName}`} download={fileName}>
         {children ?? (

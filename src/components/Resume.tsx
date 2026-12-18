@@ -1,4 +1,4 @@
-import { Github, Mail, MapPin, Phone } from "lucide-react";
+import { Github, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { education, profile, projects, skills } from "../data/cv";
 import { useLang } from "../i18n/lang";
 import { usePrintSelection } from "../print/printSelection";
@@ -31,6 +31,12 @@ export default function Resume() {
           <li>
             <Github size={11} strokeWidth={2.4} aria-hidden />
             <a href={profile.github}>{githubLabel}</a>
+          </li>
+          <li>
+            <Globe size={11} strokeWidth={2.4} aria-hidden />
+            <a className="resume-website" href="https://trikhai.github.io/mycv/">
+              trikhai.github.io/mycv/
+            </a>
           </li>
           <li>
             <MapPin size={11} strokeWidth={2.4} aria-hidden />

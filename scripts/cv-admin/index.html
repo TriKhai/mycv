@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Quản trị MyCV</title>
+    <link rel="stylesheet" href="/admin/editor.css" />
+    <script type="module" src="/admin/editor.mjs"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="frame">
+        <h1>Quản trị MyCV</h1>
+        <a href="https://trikhai.github.io/mycv/" target="_blank" rel="noopener">CV công khai ↗</a>
+      </div>
+    </header>
+
+    <main class="frame editor">
+      <aside class="rail">
+        <nav id="sections" aria-label="Các mục của CV"></nav>
+        <details class="help">
+          <summary>Đăng lên GitHub</summary>
+          <p>Sau khi chuẩn bị bản phát hành, chạy các lệnh trong thư mục MyCV:</p>
+          <pre><code>npm run pdf -- cv
+git add src/data/cv-content.json public/Ly-Tri-Khai-CV.pdf public/Ly-Tri-Khai-CV-VI.pdf
+git commit -m "Update CV"
+git push origin main</code></pre>
+          <p>GitHub Actions cập nhật trang sau khi nhận commit trên <code>main</code>.</p>
+        </details>
+        <a id="connect-public" href="https://trikhai.github.io/mycv/admin/" target="_blank" rel="noopener">Kết nối đường dẫn GitHub /admin ↗</a>
+      </aside>
+
+      <div class="workspace">
+        <div class="actions">
+          <button id="save" type="button" class="primary" disabled>Lưu bản nháp</button>
+          <button id="preview" type="button" disabled>Tạo bản xem trước</button>
+          <button id="stage" type="button" disabled>Chuẩn bị bản phát hành</button>
+          <button id="discard" type="button" class="quiet" disabled>Bỏ bản nháp</button>
+        </div>
+        <div class="feedback">
+          <p id="status" role="status">Đang tải nội dung CV…</p>
+          <a id="open-preview" target="_blank" rel="noopener" hidden>Mở bản xem trước ↗</a>
+        </div>
+        <section id="fields" aria-label="Nội dung CV"></section>
+      </div>
+    </main>
+  </body>
+</html>
